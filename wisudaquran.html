@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+  <title>Wisuda Qur'an</title>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 12px;
+      background: #f0f2f5;
+      color: #111;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 20px 14px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 800;
+      color: #1e293b;
+      margin-bottom: 18px;
+    }
+
+    .form-section {
+      display: none;
+    }
+
+    .form-section.active {
+      display: block;
+    }
+
+    .btn-tambah {
+      width: 100%;
+      padding: 15px;
+      margin-top: 8px;
+      background: #16a34a;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    .btn-tambah.hidden {
+      display: none;
+    }
+
+    .btn-tambah:active {
+      background: #15803d;
+      transform: scale(0.98);
+    }
+
+    label.section-title {
+      font-weight: 800;
+      display: block;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      font-size: 18px;
+      color: #0f172a;
+    }
+
+    input[type="text"], input[type="file"] {
+      width: 100%;
+      max-width: 100%;
+      padding: 14px;
+      margin-top: 6px;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #0f172a;
+      outline: none;
+      background: #fff;
+    }
+
+    #namaLengkap {
+      text-transform: uppercase;
+      font-size: 20px;
+    }
+
+    input[type="text"]:focus, input[type="file"]:focus {
+      border-color: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .checkbox-group label {
+      flex: 1 1 calc(50% - 8px);
+      min-width: 140px;
+      padding: 12px 10px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      accent-color: #16a34a;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .sub-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #475569;
+      margin-top: 6px;
+      line-height: 1.35;
+    }
+
+    .preview-list {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preview-item {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      max-width: 100%;
+      word-break: break-all;
+    }
+
+    button.btn-kirim {
+      width: 100%;
+      padding: 16px;
+      margin-top: 24px;
+      background: #16a34a;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    button.btn-kirim:active {
+      background: #15803d;
+      transform: scale(0.98);
+    }
+
+    button.btn-kirim:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    button.btn-success {
+      background: #0f766e !important;
+      box-shadow: 0 4px 10px rgba(15, 118, 110, 0.3) !important;
+    }
+
+    #status {
+      margin-top: 16px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #15803d;
+      min-height: 24px;
+      line-height: 1.4;
+    }
+
+    .riwayat-header {
+      margin-top: 28px;
+      border-top: 2px dashed #cbd5e1;
+      padding-top: 20px;
+    }
+
+    .riwayat-title {
+      color: #16a34a;
+      font-weight: 800;
+      font-size: 22px;
+      text-align: center;
+    }
+
+    .keterangan {
+      font-size: 14px;
+      font-weight: 600;
+      color: #64748b;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 100%;
+      table-layout: fixed;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin-top: 8px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid #cbd5e1;
+    }
+
+    th {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 10px 6px;
+      border-bottom: 2px solid #cbd5e1;
+      text-align: center;
+    }
+
+    td {
+      padding: 10px 6px;
+      font-size: 14px;
+      color: #0f172a;
+      border-bottom: 1px solid #e2e8f0;
+      word-wrap: break-word;
+      text-align: center;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .text-left {
+      text-align: left !important;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Wisuda Qur'an</h2>
+
+  <button id="btnTambahData" class="btn-tambah" type="button" onclick="tampilkanForm()">+input data</button>
+
+  <div id="formSection" class="form-section">
+    <label class="section-title" for="namaLengkap">Nama Lengkap (akan dicantumkan di sertifikat)</label>
+    <input
+      id="namaLengkap"
+      type="text"
+      placeholder="Ketik nama lengkap..."
+      oninput="paksaHurufBesar(this)"
+      autocomplete="name"
+    >
+
+    <label class="section-title">Keterangan Kategori</label>
+    <div class="checkbox-group">
+      <label><input type="checkbox" name="kategori" value="Hafal Juz 29"> Hafal Juz 29</label>
+      <label><input type="checkbox" name="kategori" value="Hafal Juz 30"> Hafal Juz 30</label>
+      <label><input type="checkbox" name="kategori" value="Baca Tafsir Juz 29"> Baca Tafsir Juz 29</label>
+      <label><input type="checkbox" name="kategori" value="Baca Tafsir Juz 30"> Baca Tafsir Juz 30</label>
+      <label>
+        <input type="checkbox" name="kategori" class="tilawah-eksklusif" value="Tilawah Khotam 1x" onchange="aturTilawahEksklusif(this)">
+        Tilawah Khotam 1x
+      </label>
+      <label>
+        <input type="checkbox" name="kategori" class="tilawah-eksklusif" value="Tilawah Khotam 2x" onchange="aturTilawahEksklusif(this)">
+        Tilawah Khotam 2x
+      </label>
+    </div>
+    <div class="sub-label">Boleh memilih lebih dari satu kategori (khusus Tilawah Khotam hanya bisa pilih salah satu).</div>
+
+    <label class="section-title" for="fotoInput">Upload Foto</label>
+    <input
+      id="fotoInput"
+      type="file"
+      accept="image/*"
+      multiple
+      onchange="tampilkanFileTerpilih(this)"
+    >
+    <div class="sub-label">Dapat memilih lebih dari satu file foto.</div>
+    <div id="previewList" class="preview-list"></div>
+
+    <button id="btnKirim" class="btn-kirim" type="button" onclick="kirim()">KIRIM</button>
+  </div>
+
+  <div id="status"></div>
+
+  <div class="riwayat-header">
+    <div class="riwayat-title">Yang telah upload</div>
+    <div class="keterangan">Daftar peserta yang sudah mengirim data</div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 15%;">No</th>
+          <th style="width: 35%;">Waktu Kirim</th>
+          <th style="width: 50%;">Nama</th>
+        </tr>
+      </thead>
+      <tbody id="list-upload">
+        <tr><td colspan="3">Memuat data...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzlRvzHR5Ib-6ZYTHHPjCEvzhdrHavOwYaQJXdpSDrymg6Or6JlcBPGfDm8NHlCItH9/exec";
+
+  const btnTambahData = document.getElementById("btnTambahData");
+  const formSection = document.getElementById("formSection");
+  const namaInput = document.getElementById("namaLengkap");
+  const fotoInput = document.getElementById("fotoInput");
+  const previewList = document.getElementById("previewList");
+  const btnKirim = document.getElementById("btnKirim");
+  const statusEl = document.getElementById("status");
+  const uploadBody = document.getElementById("list-upload");
+
+  function tampilkanForm() {
+    formSection.classList.add("active");
+    btnTambahData.classList.add("hidden");
+    statusEl.innerHTML = "";
+    namaInput.focus();
+  }
+
+  function sembunyikanForm() {
+    formSection.classList.remove("active");
+    btnTambahData.classList.remove("hidden");
+  }
+
+  function aturTilawahEksklusif(checkboxAktif) {
+    if (!checkboxAktif.checked) return;
+    const semuaTilawah = document.querySelectorAll('input.tilawah-eksklusif[name="kategori"]');
+    semuaTilawah.forEach(cb => {
+      if (cb !== checkboxAktif) {
+        cb.checked = false;
+      }
+    });
+  }
+
+  function paksaHurufBesar(el) {
+    const start = el.selectionStart;
+    const end = el.selectionEnd;
+    el.value = el.value.toUpperCase();
+    el.setSelectionRange(start, end);
+  }
+
+  function tampilkanFileTerpilih(input) {
+    previewList.innerHTML = "";
+    const files = Array.from(input.files || []);
+    if (files.length === 0) return;
+
+    files.forEach((file, idx) => {
+      const div = document.createElement("div");
+      div.className = "preview-item";
+      const ukuranKB = Math.round(file.size / 1024);
+      div.textContent = `${idx + 1}. ${file.name} (${ukuranKB} KB)`;
+      previewList.appendChild(div);
+    });
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = String(reader.result || "");
+        const base64Data = result.includes(",") ? result.split(",")[1] : result;
+        resolve({
+          name: file.name,
+          mimeType: file.type || "image/jpeg",
+          base64: base64Data
+        });
+      };
+      reader.onerror = () => reject(new Error("Gagal membaca file: " + file.name));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderUploadTable(data) {
+    if (!Array.isArray(data) || data.length === 0) {
+      uploadBody.innerHTML = "<tr><td colspan='3'>Belum ada data yang diupload</td></tr>";
+      return;
+    }
+
+    const reversedData = [...data].reverse();
+    const fragment = document.createDocumentFragment();
+
+    reversedData.forEach((item, index) => {
+      const tr = document.createElement("tr");
+      const no = item.no || (data.length - index);
+      const waktu = item.waktuKirim || item.waktu || item.tgl || "-";
+      const nama = String(item.nama || item.namaLengkap || "-").toUpperCase();
+
+      tr.innerHTML = `
+        <td>${no}</td>
+        <td>${waktu}</td>
+        <td class="text-left" style="font-weight:700;">${nama}</td>
+      `;
+      fragment.appendChild(tr);
+    });
+
+    uploadBody.innerHTML = "";
+    uploadBody.appendChild(fragment);
+  }
+
+  function loadDaftarUpload() {
+    if (!SCRIPT_URL || SCRIPT_URL.startsWith("GANTI_DENGAN_")) {
+      uploadBody.innerHTML = "<tr><td colspan='3' style='color:#64748b;'>Atur SCRIPT_URL terlebih dahulu</td></tr>";
+      return;
+    }
+
+    fetch(SCRIPT_URL + "?action=getUpload", { redirect: "follow" })
+      .then(res => res.json())
+      .then(data => {
+        if (Array.isArray(data)) {
+          renderUploadTable(data);
+        } else if (data && Array.isArray(data.uploads)) {
+          renderUploadTable(data.uploads);
+        } else {
+          renderUploadTable([]);
+        }
+      })
+      .catch(err => {
+        console.error("Error memuat daftar upload:", err);
+        uploadBody.innerHTML = "<tr><td colspan='3' style='color:#dc2626;'>Gagal memuat data</td></tr>";
+      });
+  }
+
+  async function kirim() {
+    const nama = namaInput.value.trim().toUpperCase();
+    if (!nama) {
+      alert("Nama Lengkap harus diisi");
+      namaInput.focus();
+      return;
+    }
+
+    const kategoriTerpilih = Array.from(
+      document.querySelectorAll('input[name="kategori"]:checked')
+    ).map(cb => cb.value);
+
+    if (kategoriTerpilih.length === 0) {
+      alert("Pilih minimal satu Keterangan Kategori");
+      return;
+    }
+
+    const files = Array.from(fotoInput.files || []);
+    if (files.length === 0) {
+      alert("Pilih minimal satu foto untuk diupload");
+      return;
+    }
+
+    btnKirim.disabled = true;
+    btnKirim.innerText = "MENGIRIM...";
+    statusEl.style.color = "#d97706";
+    statusEl.innerHTML = "⏳ Menyiapkan dan mengirim data serta foto...";
+
+    try {
+      const fotos = await Promise.all(files.map(fileToBase64));
+
+      const payload = {
+        namaLengkap: nama,
+        kategori: kategoriTerpilih,
+        fotos: fotos
+      };
+
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        redirect: "follow",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const hasil = await res.json();
+
+      if (hasil.status === true) {
+        btnKirim.classList.add("btn-success");
+        btnKirim.innerText = "✔ TERKIRIM";
+        statusEl.style.color = "#15803d";
+        statusEl.innerHTML = "✅ " + (hasil.message || "Data dan foto berhasil dikirim!");
+
+        namaInput.value = "";
+        document.querySelectorAll('input[name="kategori"]:checked').forEach(cb => {
+          cb.checked = false;
+        });
+        fotoInput.value = "";
+        previewList.innerHTML = "";
+
+        loadDaftarUpload();
+
+        setTimeout(() => {
+          btnKirim.classList.remove("btn-success");
+          btnKirim.innerText = "KIRIM";
+          btnKirim.disabled = false;
+          sembunyikanForm();
+        }, 1500);
+      } else {
+        throw new Error(hasil.message || "Gagal menyimpan data");
+      }
+    } catch (err) {
+      console.error(err);
+      btnKirim.innerText = "KIRIM";
+      btnKirim.disabled = false;
+      statusEl.style.color = "#b91c1c";
+      statusEl.innerHTML = "❌ Gagal: " + (err.message || "Terjadi kesalahan jaringan");
+    }
+  }
+
+  loadDaftarUpload();
+</script>
+</body>
+</html>
