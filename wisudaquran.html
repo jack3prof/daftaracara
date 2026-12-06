@@ -415,6 +415,34 @@
     });
   }
 
+  function formatWaktuJam(isoString) {
+    if (!isoString || isoString === "-") return "-";
+
+    const tanggal = new Date(isoString);
+    if (Number.isNaN(tanggal.getTime())) {
+      return String(isoString);
+    }
+
+    const formatter = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Jakarta",
+      day: "2-digit",
+      month: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    });
+
+    const parts = formatter.formatToParts(tanggal);
+    const getPart = (type) => parts.find((p) => p.type === type)?.value || "";
+
+    const hari = getPart("day");
+    const bulan = getPart("month");
+    const jam = getPart("hour");
+    const menit = getPart("minute");
+
+    return `${hari} ${bulan} ${jam}.${menit}`;
+  }
+
   function renderUploadTable(data) {
     if (!Array.isArray(data) || data.length === 0) {
       uploadBody.innerHTML = "<tr><td colspan='3'>Belum ada data yang diupload</td></tr>";
@@ -427,7 +455,8 @@
     reversedData.forEach((item, index) => {
       const tr = document.createElement("tr");
       const no = item.no || (data.length - index);
-      const waktu = item.waktuKirim || item.waktu || item.tgl || "-";
+      const waktuMentah = item.waktuKirim || item.waktu || item.tgl || "-";
+      const waktu = formatWaktuJam(waktuMentah);
       const nama = String(item.nama || item.namaLengkap || "-").toUpperCase();
 
       tr.innerHTML = `
