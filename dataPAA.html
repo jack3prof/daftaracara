@@ -127,6 +127,9 @@
             font-size: 13px;
             box-sizing: border-box;
         }
+        .other-input {
+            margin-top: 6px;
+        }
         .btn-action {
             display: block;
             width: 100%;
@@ -356,6 +359,48 @@
     let globalListSemuaAnggota = [];
     let detailedDatabaseRecord = {};
 
+    function formatCapitalEachWord(inputEl) {
+        const start = inputEl.selectionStart;
+        const end = inputEl.selectionEnd;
+        const raw = inputEl.value;
+        const formatted = raw.replace(/(^|\s+)(\S)/g, (match, space, char) => space + char.toUpperCase());
+
+        if (raw !== formatted) {
+            inputEl.value = formatted;
+            inputEl.setSelectionRange(start, end);
+        }
+    }
+
+    function toggleOtherInput(selectId, inputId) {
+        const selectEl = document.getElementById(selectId);
+        const inputEl = document.getElementById(inputId);
+        if (!selectEl || !inputEl) return;
+
+        if (selectEl.value === "Lainnya") {
+            inputEl.style.display = "block";
+            inputEl.focus();
+        } else {
+            inputEl.style.display = "none";
+            inputEl.value = "";
+        }
+    }
+
+    function getLokasiKantorValue() {
+        const selectVal = document.getElementById('sel_lokasi_kantor').value;
+        if (selectVal === "Lainnya") {
+            return document.getElementById('input_lokasi_kantor_lainnya').value.trim();
+        }
+        return selectVal;
+    }
+
+    function getDomisiliValue() {
+        const selectVal = document.getElementById('sel_domisili').value;
+        if (selectVal === "Lainnya") {
+            return document.getElementById('input_domisili_lainnya').value.trim();
+        }
+        return selectVal;
+    }
+
     function renderSektorList() {
         const sekaSet = new Set(masterData.map(item => item.id_sektor));
         let sektorList = Array.from(sekaSet).sort();
@@ -428,35 +473,40 @@
 
                     <div class="form-group">
                         <label>Lokasi Kantor:</label>
-                        <select id="sel_lokasi_kantor">
+                        <select id="sel_lokasi_kantor" onchange="toggleOtherInput('sel_lokasi_kantor', 'input_lokasi_kantor_lainnya')">
                             <option value="">--Pilih Lokasi Kantor--</option>
-                            <option>Jakarta Pusat</option>
-                            <option>Jakarta Utara</option>
-                            <option>Jakarta Barat</option>
-                            <option>Jakarta Selatan</option>
-                            <option>Jakarta Timur</option>
+                            <option value="Jakarta Pusat">Jakarta Pusat</option>
+                            <option value="Jakarta Utara">Jakarta Utara</option>
+                            <option value="Jakarta Barat">Jakarta Barat</option>
+                            <option value="Jakarta Selatan">Jakarta Selatan</option>
+                            <option value="Jakarta Timur">Jakarta Timur</option>
+                            <option value="Jakarta Timur">Tangerang Selatan</option>
+                            <option value="Lainnya">Lainnya</option>
                         </select>
+                        <input type="text" id="input_lokasi_kantor_lainnya" class="other-input" style="display:none;" placeholder="Ketik Lokasi Kantor lainnya..." oninput="formatCapitalEachWord(this)">
                     </div>
 
                     <div class="form-group">
                         <label>Domisili:</label>
-                        <select id="sel_domisili">
+                        <select id="sel_domisili" onchange="toggleOtherInput('sel_domisili', 'input_domisili_lainnya')">
                             <option value="">--Pilih Domisili--</option>
-                            <option>Jakarta Pusat</option>
-                            <option>Jakarta Utara</option>
-                            <option>Jakarta Barat</option>
-                            <option>Jakarta Selatan</option>
-                            <option>Jakarta Timur</option>
-                            <option>Kota Tangerang</option>
-                            <option>Kota Tangerang Selatan</option>
-                            <option>Kabupaten Tangerang</option>
-                            <option>Kota Bekasi</option>
-                            <option>Kabupaten Bekasi</option>
-                            <option>Kota Depok</option>
-                            <option>Kota Bogor</option>
-                            <option>Kabupaten Bogor</option>
-                            <option>Kabupaten Cianjur</option>
+                            <option value="Jakarta Pusat">Jakarta Pusat</option>
+                            <option value="Jakarta Utara">Jakarta Utara</option>
+                            <option value="Jakarta Barat">Jakarta Barat</option>
+                            <option value="Jakarta Selatan">Jakarta Selatan</option>
+                            <option value="Jakarta Timur">Jakarta Timur</option>
+                            <option value="Kota Tangerang">Kota Tangerang</option>
+                            <option value="Kota Tangerang Selatan">Kota Tangerang Selatan</option>
+                            <option value="Kabupaten Tangerang">Kabupaten Tangerang</option>
+                            <option value="Kota Bekasi">Kota Bekasi</option>
+                            <option value="Kabupaten Bekasi">Kabupaten Bekasi</option>
+                            <option value="Kota Depok">Kota Depok</option>
+                            <option value="Kota Bogor">Kota Bogor</option>
+                            <option value="Kabupaten Bogor">Kabupaten Bogor</option>
+                            <option value="Kabupaten Cianjur">Kabupaten Cianjur</option>
+                            <option value="Lainnya">Lainnya</option>
                         </select>
+                        <input type="text" id="input_domisili_lainnya" class="other-input" style="display:none;" placeholder="Ketik Domisili lainnya..." oninput="formatCapitalEachWord(this)">
                     </div>
                     
                     <div class="sub-card">
@@ -568,20 +618,30 @@
 
     function cekDanMunculkanPertanyaanAnak() {
         const idAnggota = document.getElementById('input_id_anggota').value.trim();
-        const lokasiKantor = document.getElementById('sel_lokasi_kantor').value;
-        const domisili = document.getElementById('sel_domisili').value;
+        const lokasiKantorSelect = document.getElementById('sel_lokasi_kantor').value;
+        const lokasiKantor = getLokasiKantorValue();
+        const domisiliSelect = document.getElementById('sel_domisili').value;
+        const domisili = getDomisiliValue();
         const namaAnak = document.getElementById('input_nama_anak').value.trim();
         
         if(!idAnggota) {
             alert("ID Anggota wajib diisi terlebih dahulu!");
             return;
         }
-        if(!lokasiKantor) {
+        if(!lokasiKantorSelect) {
             alert("Mohon pilih lokasi kantor terlebih dahulu!");
             return;
         }
-        if(!domisili) {
+        if(lokasiKantorSelect === "Lainnya" && !lokasiKantor) {
+            alert("Mohon ketik lokasi kantor lainnya terlebih dahulu!");
+            return;
+        }
+        if(!domisiliSelect) {
             alert("Mohon pilih domisili terlebih dahulu!");
+            return;
+        }
+        if(domisiliSelect === "Lainnya" && !domisili) {
+            alert("Mohon ketik domisili lainnya terlebih dahulu!");
             return;
         }
         if(!namaAnak) {
@@ -653,8 +713,8 @@
         document.getElementById('btn-lanjut-anak').style.display = 'none';
 
         const idAnggota = document.getElementById('input_id_anggota').value.trim();
-        const lokasiKantor = document.getElementById('sel_lokasi_kantor').value;
-        const domisili = document.getElementById('sel_domisili').value;
+        const lokasiKantor = getLokasiKantorValue();
+        const domisili = getDomisiliValue();
         document.getElementById('form-anggota-body').style.display = 'none';
         
         let htmlPreview = `
@@ -680,8 +740,8 @@
 
     function kirimKeGoogleSheet(sektor, kelas) {
         const idAnggota = document.getElementById('input_id_anggota').value.trim();
-        const lokasiKantor = document.getElementById('sel_lokasi_kantor').value;
-        const domisili = document.getElementById('sel_domisili').value;
+        const lokasiKantor = getLokasiKantorValue();
+        const domisili = getDomisiliValue();
         
         let payloadData = {
             id_sektor: sektor,
